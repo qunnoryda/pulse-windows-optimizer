@@ -1,0 +1,358 @@
+{
+  "dvr": {
+    "title": "Game capture",
+    "desc": "Disables Game DVR, game capture and background recording."
+  },
+  "power": {
+    "title": "Ultimate Performance",
+    "desc": "Activates the high-performance power plan. Power consumption and heat may increase."
+  },
+  "hags": {
+    "title": "GPU scheduling (HAGS)",
+    "desc": "Enables hardware-accelerated GPU scheduling. Requires a compatible driver and a restart."
+  },
+  "games": {
+    "title": "Game task priority",
+    "desc": "Sets MMCSS Games to GPU Priority 8, Priority 6 and Scheduling Category High."
+  },
+  "ticks": {
+    "title": "Boot timer",
+    "desc": "Changes two BCD timer flags for diagnostics. A restart is required and BitLocker may ask for a recovery key."
+  },
+  "telemetry": {
+    "title": "Diagnostic data",
+    "desc": "Requests the minimum diagnostic data level. The effective level depends on the Windows edition."
+  },
+  "ads": {
+    "title": "Recommendations and ads",
+    "desc": "Hides suggestions in Start, on the lock screen and in File Explorer."
+  },
+  "bing": {
+    "title": "Web search in Start",
+    "desc": "Disables search suggestions through the Explorer policy. Sign in again to apply."
+  },
+  "context": {
+    "title": "Classic context menu",
+    "desc": "Requests the full context menu in Windows 11. Support depends on the build. Sign in again to apply."
+  },
+  "menu": {
+    "title": "Instant menus",
+    "desc": "Sets MenuShowDelay to 0 ms. Takes effect after sign-in."
+  },
+  "animations": {
+    "title": "Window animations",
+    "desc": "Disables minimize and taskbar animations. Sign in again to apply."
+  },
+  "sticky": {
+    "title": "Sticky Keys",
+    "desc": "Disables Sticky Keys and the five-press Shift shortcut. Sign in again to apply."
+  },
+  "rss": {
+    "title": "Distribute network processing",
+    "desc": "Enables Receive Side Scaling for compatible network adapters."
+  },
+  "delivery-http": {
+    "title": "Updates without peer sharing",
+    "desc": "Delivery Optimization downloads updates over HTTP and stops sharing them with other PCs."
+  },
+  "delivery-cap": {
+    "title": "Limit background downloads to 2 MB/s",
+    "desc": "Caps Delivery Optimization background downloads at about 2 MB/s. Updates may take longer."
+  },
+  "delivery-cache": {
+    "title": "Update cache limited to 5% of disk",
+    "desc": "Limits the Delivery Optimization cache to five percent of disk capacity."
+  },
+  "delivery-age": {
+    "title": "Keep update cache for three days",
+    "desc": "Limits Delivery Optimization file retention to 72 hours."
+  },
+  "delivery-vpn": {
+    "title": "Update sharing over VPN",
+    "desc": "Disables update sharing with other PCs while a VPN is active. Direct downloads remain available."
+  },
+  "autoplay": {
+    "title": "AutoPlay for removable media",
+    "desc": "Disables AutoPlay for USB drives, discs and network media for the current user."
+  },
+  "portable-autoplay": {
+    "title": "AutoPlay for cameras and phones",
+    "desc": "Stops the AutoPlay prompt for devices without a storage volume."
+  },
+  "game-mode": {
+    "title": "Windows Game Mode",
+    "desc": "Enables Game Mode for the current user. Windows manages game resource allocation."
+  },
+  "edge-boost": {
+    "title": "Microsoft Edge startup boost",
+    "desc": "Prevents Edge processes from launching in advance when you sign in."
+  },
+  "edge-background": {
+    "title": "Microsoft Edge background processes",
+    "desc": "Stops Edge running in the background after you close it. Background web apps may miss notifications."
+  },
+  "background-apps": {
+    "title": "Windows apps in the background",
+    "desc": "Prevents Windows apps from running in the background. Mail and other apps may stop updating in the background."
+  },
+  "no-explorer-prelaunch": {
+    "title": "File Explorer prelaunch",
+    "desc": "Prevents Windows 11 from prelaunching File Explorer. Opening the first window may take longer."
+  },
+  "ac-display-timeout": {
+    "title": "Turn off display after 10 minutes on AC",
+    "desc": "Sets the display timeout on AC power. Takes effect after policy refresh."
+  },
+  "dc-display-timeout": {
+    "title": "Turn off display after 5 minutes on battery",
+    "desc": "Sets the display timeout on battery power."
+  },
+  "ac-sleep-timeout": {
+    "title": "Sleep after 30 minutes on AC",
+    "desc": "Puts Windows to sleep after 30 minutes of inactivity on AC power."
+  },
+  "dc-sleep-timeout": {
+    "title": "Sleep after 15 minutes on battery",
+    "desc": "Puts Windows to sleep after 15 minutes of inactivity on battery power."
+  },
+  "dc-slide": {
+    "title": "Static wallpaper on battery",
+    "desc": "Disables the desktop wallpaper slideshow on battery power."
+  },
+  "no-thumbnails": {
+    "title": "File Explorer without thumbnails",
+    "desc": "Shows icons instead of previews. This changes how photo and video folders look."
+  },
+  "network-thumbnails": {
+    "title": "Hide network-folder thumbnails",
+    "desc": "Shows icons instead of thumbnails on network paths. Local folders keep their current behavior."
+  },
+  "network-thumb-cache": {
+    "title": "No Thumbs.db on network shares",
+    "desc": "Prevents File Explorer from creating Thumbs.db caches on network shares."
+  },
+  "advertising-id": {
+    "title": "Advertising ID",
+    "desc": "Stops Windows apps using the user's advertising ID."
+  },
+  "tailored": {
+    "title": "Diagnostic personalization",
+    "desc": "Turns off personalized tips and suggestions based on diagnostic data."
+  },
+  "diagnostic-device": {
+    "title": "PC name in diagnostics",
+    "desc": "Prevents the device name from being included in Windows diagnostic data."
+  },
+  "consumer": {
+    "title": "Install recommended apps automatically",
+    "desc": "Disables consumer suggestions and promoted app installs on supported enterprise editions."
+  },
+  "welcome": {
+    "title": "Welcome after updates",
+    "desc": "Hides the Windows introduction screen shown after updates."
+  },
+  "settings-spotlight": {
+    "title": "Tips in Settings",
+    "desc": "Hides Windows Spotlight content in Settings on supported editions."
+  },
+  "desktop-spotlight": {
+    "title": "Desktop Spotlight collection",
+    "desc": "Disables the Windows Spotlight desktop background option."
+  },
+  "account-content": {
+    "title": "Account-based suggestions",
+    "desc": "Disables cloud suggestions based on the consumer account state."
+  },
+  "cloud-search": {
+    "title": "Cloud accounts in Windows Search",
+    "desc": "Disables cloud results from personal and work accounts in Windows Search."
+  },
+  "search-highlight": {
+    "title": "Search highlights",
+    "desc": "Disables illustrations and trending content in Windows Search."
+  },
+  "search-location": {
+    "title": "Location in Windows Search",
+    "desc": "Prevents Windows Search from using the current location."
+  },
+  "recent-history": {
+    "title": "Recent document history",
+    "desc": "Stops Windows recording recently opened documents. Jump lists may contain fewer entries."
+  },
+  "explorer-cloud-recent": {
+    "title": "Cloud files in File Explorer",
+    "desc": "Hides recent Microsoft Graph files from File Explorer Home."
+  },
+  "clipboard-history": {
+    "title": "Clipboard history",
+    "desc": "Disables the Win+V history. Normal copy and paste remain available."
+  },
+  "clipboard-sync": {
+    "title": "Cloud clipboard",
+    "desc": "Prevents clipboard synchronization across devices."
+  },
+  "cross-device": {
+    "title": "Shared experiences across devices",
+    "desc": "Disables continuing activity across devices through the Connected Devices platform."
+  },
+  "ink-cloud": {
+    "title": "Handwriting and typing data",
+    "desc": "Disables collection of handwriting and typing data for personalization."
+  },
+  "lock-notifications": {
+    "title": "Lock-screen notifications",
+    "desc": "Hides app notifications before sign-in."
+  },
+  "privacy-camera": {
+    "title": "Camera access for Windows apps",
+    "desc": "Blocks camera access for apps covered by Windows policy. Video calls may be affected."
+  },
+  "privacy-mic": {
+    "title": "Microphone access for Windows apps",
+    "desc": "Blocks microphone access for apps covered by policy. Voice calls may be affected."
+  },
+  "privacy-location": {
+    "title": "Location access for Windows apps",
+    "desc": "Blocks location access for Windows apps. Maps and Weather may require a city name."
+  },
+  "privacy-account": {
+    "title": "Account info for apps",
+    "desc": "Restricts Windows app access to your account name, picture and other account details."
+  },
+  "privacy-contacts": {
+    "title": "Contacts for apps",
+    "desc": "Restricts Windows app access to system contacts."
+  },
+  "privacy-calendar": {
+    "title": "Calendar for apps",
+    "desc": "Restricts Windows app access to the system calendar."
+  },
+  "privacy-email": {
+    "title": "Email for apps",
+    "desc": "Restricts Windows app access to email data available through Windows."
+  },
+  "edge-personal": {
+    "title": "Personalized Edge suggestions",
+    "desc": "Disables ad, search and news personalization based on web activity."
+  },
+  "file-ext": {
+    "title": "File extensions",
+    "desc": "Shows extensions for known file types in File Explorer."
+  },
+  "hidden-files": {
+    "title": "Hidden files",
+    "desc": "Shows hidden files and folders. Protected system files have a separate setting."
+  },
+  "this-pc": {
+    "title": "Open File Explorer to This PC",
+    "desc": "Opens the drive list instead of Home when starting File Explorer."
+  },
+  "full-path": {
+    "title": "Full folder path in the title",
+    "desc": "Requests the full folder path in the classic File Explorer title bar."
+  },
+  "item-checkbox": {
+    "title": "File Explorer selection boxes",
+    "desc": "Shows checkboxes for selecting multiple files with the mouse."
+  },
+  "separate-folders": {
+    "title": "Separate folder process",
+    "desc": "Opens folders in a separate Explorer process. Memory use may increase."
+  },
+  "explorer-recent": {
+    "title": "Hide recent files in File Explorer",
+    "desc": "Removes the recent files section from File Explorer Home."
+  },
+  "explorer-frequent": {
+    "title": "Hide frequent folders in File Explorer",
+    "desc": "Removes automatically added frequent folders from File Explorer Home."
+  },
+  "compact": {
+    "title": "Compact File Explorer",
+    "desc": "Reduces vertical spacing between items in Windows 11 File Explorer."
+  },
+  "left-taskbar": {
+    "title": "Left-aligned taskbar",
+    "desc": "Aligns Start and pinned apps to the left on Windows 11."
+  },
+  "task-view": {
+    "title": "Hide Task View button",
+    "desc": "Removes the taskbar button. Win+Tab remains available."
+  },
+  "search-button": {
+    "title": "Hide taskbar search",
+    "desc": "Removes the search icon or box from the taskbar. Start menu search remains available."
+  },
+  "taskbar-badges": {
+    "title": "Hide taskbar badges",
+    "desc": "Hides event counters on taskbar icons."
+  },
+  "taskbar-flash": {
+    "title": "Disable taskbar flashing",
+    "desc": "Stops Windows 11 taskbar icons flashing when apps request attention."
+  },
+  "taskbar-ends": {
+    "title": "Hide Show desktop button",
+    "desc": "Disables clicking the right edge of the Windows 11 taskbar. Win+D remains available."
+  },
+  "taskbar-monitors": {
+    "title": "Taskbar on the main display only",
+    "desc": "Hides the taskbar on additional monitors."
+  },
+  "widgets": {
+    "title": "Hide Widgets button",
+    "desc": "Removes the Widgets button from the Windows 11 taskbar."
+  },
+  "dark-mode": {
+    "title": "Dark mode for Windows and apps",
+    "desc": "Selects dark system colors and a dark theme for supported apps."
+  },
+  "transparent": {
+    "title": "Disable transparency",
+    "desc": "Turns off transparency for system windows, menus and the taskbar."
+  },
+  "shake": {
+    "title": "Shake a window to minimize others",
+    "desc": "Enables minimizing other windows by shaking a title bar in Windows 11."
+  },
+  "snap-flyout": {
+    "title": "Hide Snap Layout on hover",
+    "desc": "Hides the Windows 11 Snap Layout flyout over the maximize button."
+  },
+  "start-recent-apps": {
+    "title": "Hide recently added apps",
+    "desc": "Hides newly installed apps from the Start menu's recently added list."
+  },
+  "start-sites": {
+    "title": "Hide recommended websites",
+    "desc": "Hides personalized website recommendations in Start on supported Windows 11 builds."
+  },
+  "logon-acrylic": {
+    "title": "Clear sign-in background",
+    "desc": "Removes the blur from the sign-in background image."
+  },
+  "startup-sound": {
+    "title": "Silent Windows startup",
+    "desc": "Turns off the system startup sound."
+  },
+  "first-logon": {
+    "title": "Shorter first sign-in",
+    "desc": "Hides the welcome animation when signing in to a profile for the first time."
+  },
+  "printscreen": {
+    "title": "Print Screen without opening Snipping Tool",
+    "desc": "Restores copying a full-screen screenshot with Print Screen."
+  },
+  "keyboard-delay": {
+    "title": "Minimum key repeat delay",
+    "desc": "Sets the shortest delay before a held key begins repeating on next sign-in."
+  },
+  "keyboard-speed": {
+    "title": "Maximum key repeat rate",
+    "desc": "Sets the highest repeat rate for a held key on next sign-in."
+  },
+  "mouse-flat": {
+    "title": "Disable pointer acceleration",
+    "desc": "Disables Enhance pointer precision for the current user. Pointer speed stays the same."
+  }
+}

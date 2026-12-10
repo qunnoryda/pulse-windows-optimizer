@@ -1,0 +1,1652 @@
+[
+  {
+    "id": "dvr",
+    "tab": 2,
+    "title": "Запись игрового процесса",
+    "desc": "Отключает Game DVR, захват игры и фоновую запись.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+        "n": "AllowGameDVR",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      },
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+        "n": "AppCaptureEnabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      },
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+        "n": "HistoricalCaptureEnabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      },
+      {
+        "h": "CU",
+        "k": "System\\GameConfigStore",
+        "n": "GameDVR_Enabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "power",
+    "tab": 2,
+    "title": "Ultimate Performance",
+    "desc": "Активирует схему питания. Может повысить расход энергии и нагрев.",
+    "risk": 1,
+    "rows": []
+  },
+  {
+    "id": "hags",
+    "tab": 2,
+    "title": "Планирование GPU (HAGS)",
+    "desc": "Запрашивает аппаратное планирование. Требуются совместимый драйвер и перезагрузка.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+        "n": "HwSchMode",
+        "t": "DWord",
+        "v": 2,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "games",
+    "tab": 2,
+    "title": "Приоритет игровых задач",
+    "desc": "MMCSS Games: GPU Priority 8, Priority 6, Scheduling Category High.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+        "n": "GPU Priority",
+        "t": "DWord",
+        "v": 8,
+        "d": 8
+      },
+      {
+        "h": "LM",
+        "k": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+        "n": "Priority",
+        "t": "DWord",
+        "v": 6,
+        "d": 2
+      },
+      {
+        "h": "LM",
+        "k": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+        "n": "Scheduling Category",
+        "t": "String",
+        "v": "High",
+        "d": "Medium"
+      }
+    ]
+  },
+  {
+    "id": "ticks",
+    "tab": 2,
+    "title": "Таймер загрузчика",
+    "desc": "Эксперимент для диагностики. Меняет два флага BCD. Потребуется перезагрузка; возможен запрос ключа BitLocker.",
+    "risk": 2,
+    "rows": []
+  },
+  {
+    "id": "telemetry",
+    "tab": 3,
+    "title": "Диагностические данные",
+    "desc": "Запрашивает минимальный уровень телеметрии. Эффект зависит от редакции Windows.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "n": "AllowTelemetry",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "ads",
+    "tab": 3,
+    "title": "Рекомендации и реклама",
+    "desc": "Убирает предложения в меню «Пуск», на экране блокировки и в Проводнике.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "n": "SubscribedContent-338388Enabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      },
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "n": "SubscribedContent-338387Enabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      },
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "n": "RotatingLockScreenOverlayEnabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      },
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "n": "SystemPaneSuggestionsEnabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      },
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "ShowSyncProviderNotifications",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "bing",
+    "tab": 3,
+    "title": "Веб-поиск в меню «Пуск»",
+    "desc": "Отключает поисковые предложения через политику Проводника. Повторно войдите в систему.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "n": "DisableSearchBoxSuggestions",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "context",
+    "tab": 5,
+    "title": "Классическое контекстное меню",
+    "desc": "Запрашивает полное меню Windows 11. Эффект зависит от сборки. Повторно войдите в систему.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+        "n": "",
+        "t": "String",
+        "v": "",
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "menu",
+    "tab": 5,
+    "title": "Мгновенное раскрытие меню",
+    "desc": "Устанавливает MenuShowDelay в 0 мс. Применяется после входа в систему.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Control Panel\\Desktop",
+        "n": "MenuShowDelay",
+        "t": "String",
+        "v": "0",
+        "d": "400"
+      }
+    ]
+  },
+  {
+    "id": "animations",
+    "tab": 5,
+    "title": "Анимации окон",
+    "desc": "Отключает анимацию сворачивания окон и панели задач. Повторно войдите в систему.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Control Panel\\Desktop\\WindowMetrics",
+        "n": "MinAnimate",
+        "t": "String",
+        "v": "0",
+        "d": "1"
+      },
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "TaskbarAnimations",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "sticky",
+    "tab": 5,
+    "title": "Залипание клавиш",
+    "desc": "Отключает залипание и вызов пятикратным нажатием Shift. Повторно войдите в систему.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Control Panel\\Accessibility\\StickyKeys",
+        "n": "Flags",
+        "t": "String",
+        "v": "506",
+        "d": "510"
+      }
+    ]
+  },
+  {
+    "id": "rss",
+    "tab": 1,
+    "title": "Распределение сетевой нагрузки",
+    "desc": "Включает Receive Side Scaling для поддерживаемых сетевых адаптеров.",
+    "risk": 1,
+    "rows": []
+  },
+  {
+    "id": "delivery-http",
+    "tab": 1,
+    "title": "Обновления без P2P",
+    "desc": "Delivery Optimization загружает обновления по HTTP и прекращает обмен с другими ПК.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+        "n": "DODownloadMode",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "delivery-cap",
+    "tab": 1,
+    "title": "Фоновая загрузка до 2 МБ/с",
+    "desc": "Ограничивает фоновую загрузку Delivery Optimization примерно до 2 МБ/с. Обновления могут загружаться дольше.",
+    "risk": 1,
+    "minBuild": 17134,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+        "n": "DOMaxBackgroundDownloadBandwidth",
+        "t": "DWord",
+        "v": 2048,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "delivery-cache",
+    "tab": 1,
+    "title": "Кэш обновлений до 5% диска",
+    "desc": "Ограничивает объём кэша Delivery Optimization пятью процентами диска.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+        "n": "DOMaxCacheSize",
+        "t": "DWord",
+        "v": 5,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "delivery-age",
+    "tab": 1,
+    "title": "Кэш обновлений на три дня",
+    "desc": "Ограничивает срок хранения файлов Delivery Optimization 72 часами.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+        "n": "DOMaxCacheAge",
+        "t": "DWord",
+        "v": 259200,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "delivery-vpn",
+    "tab": 1,
+    "title": "Обмен обновлениями через VPN",
+    "desc": "Запрещает обмен с другими ПК при наличии VPN. Обычная загрузка обновлений доступна.",
+    "risk": 0,
+    "minBuild": 16299,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+        "n": "DOAllowVPNPeerCaching",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "autoplay",
+    "tab": 1,
+    "title": "Автовоспроизведение носителей",
+    "desc": "Выключает автозапуск с USB-накопителей, дисков и сетевых носителей для текущего пользователя.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+        "n": "NoDriveTypeAutoRun",
+        "t": "DWord",
+        "v": 255,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "portable-autoplay",
+    "tab": 1,
+    "title": "Автозапуск камер и телефонов",
+    "desc": "Отключает окно автозапуска для устройств без собственного тома.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "n": "NoAutoplayfornonVolume",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "game-mode",
+    "tab": 2,
+    "title": "Игровой режим Windows",
+    "desc": "Включает игровой режим в текущем профиле. Windows самостоятельно распределяет ресурсы в играх.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\GameBar",
+        "n": "AutoGameModeEnabled",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "edge-boost",
+    "tab": 2,
+    "title": "Быстрый запуск Microsoft Edge",
+    "desc": "Останавливает предварительный запуск процессов Edge при входе в Windows.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "n": "StartupBoostEnabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "edge-background",
+    "tab": 2,
+    "title": "Фоновые процессы Microsoft Edge",
+    "desc": "Закрывает фоновый режим Edge после выхода из браузера. Фоновые веб-приложения могут пропустить уведомления.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "n": "BackgroundModeEnabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "background-apps",
+    "tab": 2,
+    "title": "Фоновая работа приложений Windows",
+    "desc": "Запрещает фоновое выполнение приложениям Windows. Почта и другие приложения могут перестать обновляться в фоне.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "n": "LetAppsRunInBackground",
+        "t": "DWord",
+        "v": 2,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "no-explorer-prelaunch",
+    "tab": 2,
+    "title": "Предварительный запуск Проводника",
+    "desc": "Запрещает Windows 11 заранее запускать Проводник. Первое открытие окна может занять больше времени.",
+    "risk": 1,
+    "minBuild": 26100,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "n": "DisableFileExplorerPrelaunch",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "ac-display-timeout",
+    "tab": 2,
+    "title": "Экран гаснет через 10 минут от сети",
+    "desc": "Устанавливает тайм-аут выключения экрана при питании от сети. Вступает в силу после обновления политики.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Power\\PowerSettings\\3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e",
+        "n": "ACSettingIndex",
+        "t": "DWord",
+        "v": 600,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "dc-display-timeout",
+    "tab": 2,
+    "title": "Экран гаснет через 5 минут от батареи",
+    "desc": "Устанавливает тайм-аут выключения экрана при питании от аккумулятора.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Power\\PowerSettings\\3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e",
+        "n": "DCSettingIndex",
+        "t": "DWord",
+        "v": 300,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "ac-sleep-timeout",
+    "tab": 2,
+    "title": "Сон через 30 минут от сети",
+    "desc": "Устанавливает переход в сон после 30 минут бездействия при питании от сети.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Power\\PowerSettings\\29f6c1db-86da-48c5-9fdb-f2b67b1f44da",
+        "n": "ACSettingIndex",
+        "t": "DWord",
+        "v": 1800,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "dc-sleep-timeout",
+    "tab": 2,
+    "title": "Сон через 15 минут от батареи",
+    "desc": "Устанавливает переход в сон после 15 минут бездействия при питании от аккумулятора.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Power\\PowerSettings\\29f6c1db-86da-48c5-9fdb-f2b67b1f44da",
+        "n": "DCSettingIndex",
+        "t": "DWord",
+        "v": 900,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "dc-slide",
+    "tab": 2,
+    "title": "Статичные обои на батарее",
+    "desc": "Отключает слайд-шоу рабочего стола при питании от аккумулятора.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Power\\PowerSettings\\309dce9b-bef4-4119-9921-a851fb12f0f4",
+        "n": "DCSettingIndex",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "no-thumbnails",
+    "tab": 2,
+    "title": "Проводник без миниатюр",
+    "desc": "Показывает значки вместо миниатюр файлов. Это меняет вид папок с фото и видео.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+        "n": "DisableThumbnails",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "network-thumbnails",
+    "tab": 2,
+    "title": "Без миниатюр в сетевых папках",
+    "desc": "Показывает значки вместо миниатюр по сетевым путям. Локальные папки сохраняют свой режим.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+        "n": "DisableThumbnailsOnNetworkFolders",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "network-thumb-cache",
+    "tab": 2,
+    "title": "Без Thumbs.db в сетевых папках",
+    "desc": "Запрещает записывать кэш миниатюр Thumbs.db на сетевые ресурсы.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "n": "DisableThumbsDBOnNetworkFolders",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "advertising-id",
+    "tab": 3,
+    "title": "Рекламный идентификатор",
+    "desc": "Запрещает приложениям Windows использовать рекламный идентификатор пользователя.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\AdvertisingInfo",
+        "n": "DisabledByGroupPolicy",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "tailored",
+    "tab": 3,
+    "title": "Персонализация через диагностику",
+    "desc": "Отключает персональные советы и предложения на основе диагностических данных.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+        "n": "DisableTailoredExperiencesWithDiagnosticData",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "diagnostic-device",
+    "tab": 3,
+    "title": "Имя ПК в диагностике",
+    "desc": "Запрещает включать имя устройства в диагностические данные Windows.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\DataCollection",
+        "n": "AllowDeviceNameInTelemetry",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "consumer",
+    "tab": 3,
+    "title": "Автоустановка рекомендованных приложений",
+    "desc": "Запрещает потребительские рекомендации и автоустановку предложений на поддерживаемых корпоративных редакциях.",
+    "risk": 0,
+    "minBuild": 14393,
+    "editions": "Enterprise|Education|IoTEnterprise",
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+        "n": "DisableWindowsConsumerFeatures",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "welcome",
+    "tab": 3,
+    "title": "Приветствие после обновления",
+    "desc": "Скрывает экран знакомства с новыми функциями Windows после обновления.",
+    "risk": 0,
+    "minBuild": 14393,
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+        "n": "DisableWindowsSpotlightWindowsWelcomeExperience",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "settings-spotlight",
+    "tab": 3,
+    "title": "Советы в приложении «Параметры»",
+    "desc": "Скрывает содержимое Windows Spotlight в приложении «Параметры» на поддерживаемых редакциях.",
+    "risk": 0,
+    "minBuild": 15063,
+    "editions": "Enterprise|Education|IoTEnterprise",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+        "n": "DisableWindowsSpotlightOnSettings",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "desktop-spotlight",
+    "tab": 3,
+    "title": "Коллекция Spotlight на рабочем столе",
+    "desc": "Отключает вариант фонового оформления Windows Spotlight для рабочего стола.",
+    "risk": 0,
+    "minBuild": 22621,
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+        "n": "DisableSpotlightCollectionOnDesktop",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "account-content",
+    "tab": 3,
+    "title": "Предложения по учётной записи",
+    "desc": "Отключает облачные предложения на основе состояния потребительской учётной записи.",
+    "risk": 0,
+    "minBuild": 22000,
+    "editions": "Enterprise|Education|IoTEnterprise",
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+        "n": "DisableConsumerAccountStateContent",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "cloud-search",
+    "tab": 3,
+    "title": "Поиск в облачных аккаунтах",
+    "desc": "Отключает облачные результаты личных и рабочих учётных записей в поиске Windows.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\Windows Search",
+        "n": "AllowCloudSearch",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "search-highlight",
+    "tab": 3,
+    "title": "Иллюстрации и темы в поиске",
+    "desc": "Выключает блок с тематическим содержимым и подсветкой поиска.",
+    "risk": 0,
+    "minBuild": 19044,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\Windows Search",
+        "n": "EnableDynamicContentInWSB",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "search-location",
+    "tab": 3,
+    "title": "Геопозиция в поиске",
+    "desc": "Запрещает поиску Windows использовать текущее местоположение.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\Windows Search",
+        "n": "AllowSearchToUseLocation",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "recent-history",
+    "tab": 3,
+    "title": "История недавних документов",
+    "desc": "Запрещает Windows записывать историю недавно открытых документов. Списки переходов могут стать короче.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+        "n": "NoRecentDocsHistory",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "explorer-cloud-recent",
+    "tab": 3,
+    "title": "Облачные файлы в Проводнике",
+    "desc": "Скрывает недавние файлы из Microsoft Graph на домашней странице Проводника.",
+    "risk": 0,
+    "minBuild": 22621,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "n": "DisableGraphRecentItems",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "clipboard-history",
+    "tab": 3,
+    "title": "История буфера обмена",
+    "desc": "Выключает системную историю Win+V. Обычное копирование и вставка доступны.",
+    "risk": 1,
+    "minBuild": 17763,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\System",
+        "n": "AllowClipboardHistory",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "clipboard-sync",
+    "tab": 3,
+    "title": "Облачный буфер обмена",
+    "desc": "Запрещает синхронизировать буфер обмена между устройствами.",
+    "risk": 0,
+    "minBuild": 17763,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\System",
+        "n": "AllowCrossDeviceClipboard",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "cross-device",
+    "tab": 3,
+    "title": "Общий доступ между устройствами",
+    "desc": "Выключает продолжение действий между устройствами через платформу Connected Devices.",
+    "risk": 1,
+    "minBuild": 15063,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\System",
+        "n": "EnableCdp",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "ink-cloud",
+    "tab": 3,
+    "title": "Облачные данные рукописного ввода",
+    "desc": "Отключает сбор данных рукописного ввода и набора текста для персонализации.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "SOFTWARE\\Policies\\Microsoft\\InputPersonalization",
+        "n": "AllowInputPersonalization",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "lock-notifications",
+    "tab": 3,
+    "title": "Уведомления на экране блокировки",
+    "desc": "Скрывает уведомления приложений до входа в систему.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\System",
+        "n": "DisableLockScreenAppNotifications",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "privacy-camera",
+    "tab": 3,
+    "title": "Камера для приложений Windows",
+    "desc": "Запрещает доступ к камере приложениям, на которые распространяется политика Windows. Могут пострадать видеозвонки.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "n": "LetAppsAccessCamera",
+        "t": "DWord",
+        "v": 2,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "privacy-mic",
+    "tab": 3,
+    "title": "Микрофон для приложений Windows",
+    "desc": "Запрещает доступ к микрофону приложениям, на которые распространяется политика. Затрагивает голосовую связь.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "n": "LetAppsAccessMicrophone",
+        "t": "DWord",
+        "v": 2,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "privacy-location",
+    "tab": 3,
+    "title": "Геопозиция для приложений Windows",
+    "desc": "Запрещает приложениям Windows получать местоположение. Карты и Погода могут запросить город вручную.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "n": "LetAppsAccessLocation",
+        "t": "DWord",
+        "v": 2,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "privacy-account",
+    "tab": 3,
+    "title": "Данные аккаунта для приложений",
+    "desc": "Ограничивает доступ приложений Windows к имени, фото и другим данным учётной записи.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "n": "LetAppsAccessAccountInfo",
+        "t": "DWord",
+        "v": 2,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "privacy-contacts",
+    "tab": 3,
+    "title": "Контакты для приложений",
+    "desc": "Ограничивает чтение системных контактов приложениями Windows.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "n": "LetAppsAccessContacts",
+        "t": "DWord",
+        "v": 2,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "privacy-calendar",
+    "tab": 3,
+    "title": "Календарь для приложений",
+    "desc": "Ограничивает доступ приложений Windows к системному календарю.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "n": "LetAppsAccessCalendar",
+        "t": "DWord",
+        "v": 2,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "privacy-email",
+    "tab": 3,
+    "title": "Почта для приложений",
+    "desc": "Ограничивает доступ приложений Windows к данным почты, доступным через Windows.",
+    "risk": 1,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "n": "LetAppsAccessEmail",
+        "t": "DWord",
+        "v": 2,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "edge-personal",
+    "tab": 3,
+    "title": "Персональные рекомендации Edge",
+    "desc": "Отключает персонализацию рекламы, поиска и новостей на основе веб-активности.",
+    "risk": 0,
+    "rows": [
+      {
+        "h": "LM",
+        "k": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "n": "PersonalizationReportingEnabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "file-ext",
+    "tab": 5,
+    "title": "Расширения файлов",
+    "desc": "Показывает расширения известных типов файлов в Проводнике.",
+    "risk": 0,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "HideFileExt",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "hidden-files",
+    "tab": 5,
+    "title": "Скрытые файлы",
+    "desc": "Показывает скрытые файлы и папки. Для защищённых системных файлов действует отдельная настройка.",
+    "risk": 0,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "Hidden",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "this-pc",
+    "tab": 5,
+    "title": "Проводник открывает «Этот компьютер»",
+    "desc": "Открывает список дисков вместо домашней страницы при запуске Проводника.",
+    "risk": 0,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "LaunchTo",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "full-path",
+    "tab": 5,
+    "title": "Полный путь папки в заголовке",
+    "desc": "Запрашивает отображение полного пути к папке в заголовке классического окна Проводника.",
+    "risk": 0,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\CabinetState",
+        "n": "FullPath",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "item-checkbox",
+    "tab": 5,
+    "title": "Флажки выбора в Проводнике",
+    "desc": "Показывает флажки для выбора нескольких файлов мышью.",
+    "risk": 0,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "AutoCheckSelect",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "separate-folders",
+    "tab": 5,
+    "title": "Отдельный процесс окон папок",
+    "desc": "Запускает окна папок в отдельном процессе Проводника. Это может увеличить расход памяти.",
+    "risk": 1,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "SeparateProcess",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "explorer-recent",
+    "tab": 5,
+    "title": "Скрыть недавние файлы в Проводнике",
+    "desc": "Убирает раздел недавних файлов с домашней страницы Проводника.",
+    "risk": 0,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+        "n": "ShowRecent",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "explorer-frequent",
+    "tab": 5,
+    "title": "Скрыть частые папки в Проводнике",
+    "desc": "Убирает автоматически добавленные частые папки с домашней страницы Проводника.",
+    "risk": 0,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+        "n": "ShowFrequent",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "compact",
+    "tab": 5,
+    "title": "Компактный Проводник",
+    "desc": "Уменьшает вертикальные отступы между файлами и папками Windows 11.",
+    "risk": 0,
+    "minBuild": 22000,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "UseCompactMode",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "left-taskbar",
+    "tab": 5,
+    "title": "Панель задач слева",
+    "desc": "Выравнивает «Пуск» и закреплённые приложения Windows 11 по левому краю.",
+    "risk": 0,
+    "minBuild": 22000,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "TaskbarAl",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "task-view",
+    "tab": 5,
+    "title": "Скрыть кнопку представления задач",
+    "desc": "Убирает кнопку с панели задач. Системное сочетание Win+Tab доступно.",
+    "risk": 0,
+    "minBuild": 22000,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "ShowTaskViewButton",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "search-button",
+    "tab": 5,
+    "title": "Скрыть поиск на панели задач",
+    "desc": "Убирает кнопку или поле поиска с панели задач. Поиск через «Пуск» доступен.",
+    "risk": 0,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "n": "SearchboxTaskbarMode",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "taskbar-badges",
+    "tab": 5,
+    "title": "Панель задач без счётчиков",
+    "desc": "Скрывает счётчики новых событий на значках панели задач.",
+    "risk": 0,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "TaskbarBadges",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "taskbar-flash",
+    "tab": 5,
+    "title": "Панель задач без мигания",
+    "desc": "Выключает мигание значков Windows 11 при запросе внимания приложением.",
+    "risk": 0,
+    "minBuild": 22000,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "TaskbarFlashing",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "taskbar-ends",
+    "tab": 5,
+    "title": "Скрыть кнопку «Показать рабочий стол»",
+    "desc": "Отключает щелчок по правому краю панели задач Windows 11. Win+D остаётся доступным.",
+    "risk": 0,
+    "minBuild": 22621,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "TaskbarSd",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "taskbar-monitors",
+    "tab": 5,
+    "title": "Панель задач только на основном экране",
+    "desc": "Скрывает панели задач на дополнительных мониторах.",
+    "risk": 0,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "MMTaskbarEnabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "widgets",
+    "tab": 5,
+    "title": "Скрыть кнопку виджетов",
+    "desc": "Убирает кнопку виджетов с панели задач Windows 11.",
+    "risk": 0,
+    "minBuild": 22000,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "TaskbarDa",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "dark-mode",
+    "tab": 5,
+    "title": "Тёмный режим Windows и приложений",
+    "desc": "Выбирает тёмные системные цвета и тёмную тему для поддерживаемых приложений.",
+    "risk": 0,
+    "minBuild": 17763,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "n": "AppsUseLightTheme",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      },
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "n": "SystemUsesLightTheme",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "transparent",
+    "tab": 5,
+    "title": "Отключить прозрачность",
+    "desc": "Отключает эффект прозрачности системных окон, меню и панели задач.",
+    "risk": 0,
+    "minBuild": 15063,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "n": "EnableTransparency",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "shake",
+    "tab": 5,
+    "title": "Встряхивание окна для сворачивания",
+    "desc": "Включает сворачивание других окон при встряхивании заголовка в Windows 11.",
+    "risk": 0,
+    "minBuild": 22000,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "DisallowShaking",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "snap-flyout",
+    "tab": 5,
+    "title": "Скрыть макеты при наведении",
+    "desc": "Убирает всплывающие макеты Windows 11 у кнопки разворачивания окна.",
+    "risk": 0,
+    "minBuild": 22000,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "n": "EnableSnapAssistFlyout",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "start-recent-apps",
+    "tab": 5,
+    "title": "Скрыть недавно добавленные приложения",
+    "desc": "Убирает недавно установленные приложения из соответствующего списка меню «Пуск».",
+    "risk": 0,
+    "minBuild": 17134,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "n": "HideRecentlyAddedApps",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "start-sites",
+    "tab": 5,
+    "title": "Скрыть рекомендованные сайты",
+    "desc": "Убирает персональные рекомендации сайтов из меню «Пуск» на поддерживаемых сборках Windows 11.",
+    "risk": 0,
+    "minBuild": 22621,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "n": "HideRecommendedPersonalizedSites",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "logon-acrylic",
+    "tab": 5,
+    "title": "Чёткий фон экрана входа",
+    "desc": "Выключает размытие изображения на экране входа.",
+    "risk": 0,
+    "minBuild": 18362,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\System",
+        "n": "DisableAcrylicBackgroundOnLogon",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "startup-sound",
+    "tab": 5,
+    "title": "Тихий запуск Windows",
+    "desc": "Отключает системный звук при включении ПК.",
+    "risk": 0,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+        "n": "DisableStartupSound",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "first-logon",
+    "tab": 5,
+    "title": "Короткий первый вход",
+    "desc": "Убирает приветственную анимацию при первом входе в профиль.",
+    "risk": 0,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+        "n": "EnableFirstLogonAnimation",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "printscreen",
+    "tab": 5,
+    "title": "Снимок экрана без открытия ножниц",
+    "desc": "Возвращает копирование снимка всего экрана по Print Screen вместо запуска «Ножниц».",
+    "risk": 0,
+    "minBuild": 17763,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Control Panel\\Keyboard",
+        "n": "PrintScreenKeyForSnippingEnabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "keyboard-delay",
+    "tab": 5,
+    "title": "Минимальная задержка повтора клавиш",
+    "desc": "Задаёт минимальную задержку перед автоповтором удерживаемой клавиши при следующем входе.",
+    "risk": 0,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Control Panel\\Keyboard",
+        "n": "KeyboardDelay",
+        "t": "String",
+        "v": "0",
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "keyboard-speed",
+    "tab": 5,
+    "title": "Максимальная скорость повтора клавиш",
+    "desc": "Задаёт максимальную частоту автоповтора удерживаемой клавиши при следующем входе.",
+    "risk": 0,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Control Panel\\Keyboard",
+        "n": "KeyboardSpeed",
+        "t": "String",
+        "v": "31",
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "mouse-flat",
+    "tab": 5,
+    "title": "Отключить ускорение указателя",
+    "desc": "Отключает повышенную точность указателя для текущего пользователя. Скорость перемещения мыши сохраняется.",
+    "risk": 0,
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Control Panel\\Mouse",
+        "n": "MouseSpeed",
+        "t": "String",
+        "v": "0",
+        "d": null
+      },
+      {
+        "h": "CU",
+        "k": "Control Panel\\Mouse",
+        "n": "MouseThreshold1",
+        "t": "String",
+        "v": "0",
+        "d": null
+      },
+      {
+        "h": "CU",
+        "k": "Control Panel\\Mouse",
+        "n": "MouseThreshold2",
+        "t": "String",
+        "v": "0",
+        "d": null
+      }
+    ]
+  }
+]

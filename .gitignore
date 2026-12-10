@@ -1,0 +1,7 @@
+/build/
+/dist/
+/Pulse.exe
+/.vs/
+*.user
+*.pdb
+imgui.ini

@@ -1,0 +1,20 @@
+name: Windows x64
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check engine and rollback
+        shell: powershell
+        run: .\tests\check-engine.ps1
+      - name: Build portable EXE
+        shell: powershell
+        run: .\build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pulse-windows-x64
+          path: dist/Pulse.exe
+          if-no-files-found: error
