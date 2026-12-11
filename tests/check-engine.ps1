@@ -75,13 +75,28 @@ foreach ($setting in $catalog) {
 }
 Write-Output 'PASS catalog, parsing, apply, idempotency, exact restore, partial failure, unknown id'
 if ($Live) {
+    $programs=& ([scriptblock]::Create($source)) @{action='programs'} $catalog
+    Assert ($programs.items -is [array] -and $programs.incomplete -is [bool]) 'Invalid program list'
+    foreach ($program in $programs.items) {
+        Assert ($program.name -and $program.scope -in @('user','machine')) 'Invalid installed program entry'
+    }
+    Write-Output ("PASS program list: {0} entries" -f $programs.items.Count)
     $state=& ([scriptblock]::Create($source)) @{action='snapshot'} $catalog
     Assert ($state.settings.Count -eq $catalog.Count) 'Snapshot incomplete'
     Assert ($state.services.Count -eq 9) 'Service enumeration incomplete'
+    foreach ($flag in @('updateRebootRequired','defenderRealtime')) {
+        Assert ($state.maintenance.ContainsKey($flag)) "Missing maintenance flag: $flag"
+        $value = $state.maintenance[$flag]
+        Assert ($null -eq $value -or $value -is [bool]) "Invalid maintenance flag: $flag"
+    }
+    Assert ($state.maintenance.ContainsKey('defenderSignatureDate')) 'Missing Defender signature date'
+    $signatureDate = $state.maintenance.defenderSignatureDate
+    Assert ($null -eq $signatureDate -or $signatureDate -match '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$') 'Invalid Defender signature date'
     foreach ($t in $catalog) {
         $s=$state.settings[$t.id]
         if (!$s.available) {Write-Output "$($t.id): $($s.error)"}
     }
     Write-Output ("PASS live read: {0} settings, {1} services, {2} package candidates, {3} startup records, {4} warnings" -f $state.settings.Count,$state.services.Count,$state.apps.Count,$state.startup.Count,$state.warnings.Count)
+    Write-Output ('Maintenance status: ' + ($state.maintenance | ConvertTo-Json -Compress))
     foreach ($warning in $state.warnings) {Write-Output $warning}
 }

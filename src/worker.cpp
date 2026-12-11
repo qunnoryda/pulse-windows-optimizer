@@ -84,7 +84,7 @@ Json invoke(const Json& request) {
         } else if (WaitForSingleObject(process.get(),20)==WAIT_OBJECT_0) {
             if (!PeekNamedPipe(out.read.get(),nullptr,0,nullptr,&available,nullptr) || !available) break;
         }
-        if(request.at("action")=="snapshot"&&readCancelled()){
+        if((request.at("action")=="snapshot"||request.at("action")=="programs")&&readCancelled()){
             TerminateProcess(process.get(),ERROR_CANCELLED);
             throw std::runtime_error(tr("Чтение отменено."));
         }

@@ -13,6 +13,23 @@ std::wstring reg(HKEY hive,const wchar_t* path,const wchar_t* name) {
     return RegGetValueW(hive,path,name,RRF_RT_REG_SZ,nullptr,buffer,&size)==ERROR_SUCCESS ? buffer : L"";
 }
 unsigned long long ticks(FILETIME t) { return (static_cast<unsigned long long>(t.dwHighDateTime)<<32)|t.dwLowDateTime; }
+std::vector<DriveSpace> readDriveSpace(){
+    std::vector<DriveSpace> drives;
+    const DWORD mask=GetLogicalDrives();
+    for(unsigned i=0;i<26;++i){
+        if(!(mask&(1u<<i)))continue;
+        const wchar_t root[]={wchar_t(L'A'+i),L':',L'\\',L'\0'};
+        if(GetDriveTypeW(root)!=DRIVE_FIXED)continue;
+        DriveSpace drive{char('A'+i)};
+        ULARGE_INTEGER available{},capacity{};
+        if(GetDiskFreeSpaceExW(root,&available,&capacity,nullptr)){
+            drive.capacity=capacity.QuadPart;
+            drive.available=std::min(available.QuadPart,capacity.QuadPart);
+        }
+        drives.push_back(drive);
+    }
+    return drives;
+}
 struct GpuNode {LUID adapter;ULONG index;LONGLONG previous=-1;};
 struct GraphicsMonitor {
     Metrics info;
@@ -78,7 +95,7 @@ struct GraphicsMonitor {
     }
 };
 }
-Metrics sample() {
+Metrics sample(bool refreshDrives) {
     static Metrics info=[] {
         Metrics m;
         m.cpu=utf8(reg(HKEY_LOCAL_MACHINE,L"HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0",L"ProcessorNameString"));
@@ -90,6 +107,9 @@ Metrics sample() {
         return m;
     }();
     Metrics m=info;
+    static std::vector<DriveSpace> drives;
+    if(refreshDrives)drives=readDriveSpace();
+    m.drives=drives;
     static GraphicsMonitor gpu;
     m.gpu=gpu.info.gpu.empty()?"Нет данных DXGI":gpu.info.gpu;
     m.hagsKnown=gpu.info.hagsKnown;m.hagsSupported=gpu.info.hagsSupported;m.hagsEnabled=gpu.info.hagsEnabled;

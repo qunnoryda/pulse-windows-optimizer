@@ -136,7 +136,7 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,PWSTR,int show) {
 #ifdef PULSE_DESKTOP_TEST
             if(probe::page>=8&&probe::page<int(std::size(probe::shots))&&probe::appliedLayout!=probe::page){
                 probe::appliedLayout=probe::page;
-                bool compact=probe::page==8;
+                bool compact=probe::page==8||(probe::page>=15&&probe::page<=17)||probe::page==19||probe::page==20;
                 scale=compact?1.f:1.25f;
                 configureUi(scale);
                 RECT client{0,0,compact?804L:1450L,compact?520L:950L};

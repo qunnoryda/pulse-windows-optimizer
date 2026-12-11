@@ -105,7 +105,7 @@ function ReadTicks {
 }
 function ReadTweak($t) {
     if ($t.minBuild -and $build -lt $t.minBuild) { throw (LocalText "Требуется сборка Windows $($t.minBuild) или новее." "Requires Windows build $($t.minBuild) or later.") }
-    if ($t.editions -and $edition -notmatch "^($($t.editions))") { throw (LocalText 'Политика требует Enterprise, Education или IoT Enterprise.' 'This policy requires Enterprise, Education or IoT Enterprise.') }
+    if ($t.editions -and $edition -notmatch "^($($t.editions))") { throw (LocalText 'Политика недоступна в этой редакции Windows.' 'This policy is unavailable in this Windows edition.') }
     switch ($t.id) {
         'power' {
             $active = Native 'powercfg.exe' @('/getactivescheme')
@@ -269,6 +269,56 @@ function ChangeStartup($id,$mode) {
         WriteValue $item.row @{present=$true;type='Binary';value=[Convert]::ToBase64String($bytes)}
     }
 }
+function InstalledPrograms {
+    $sources = @(
+        @{hive=$userHive;scope='user';path='SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall'}
+        @{hive=$base;scope='machine';path='SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall'}
+        @{hive=$base;scope='machine';path='SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall'}
+    )
+    $incomplete = $false
+    $items = @(foreach ($source in $sources) {
+        try {
+            $root = $source.hive.OpenSubKey($source.path)
+            if (!$root) { continue }
+            try {
+                foreach ($id in $root.GetSubKeyNames()) {
+                    try {
+                        $item = $root.OpenSubKey($id)
+                        if (!$item) { continue }
+                        try {
+                            if ($item.GetValue('SystemComponent') -eq 1 -or $item.GetValue('ParentKeyName')) { continue }
+                            $name = ([string]$item.GetValue('DisplayName')).Trim()
+                            if (!$name) { continue }
+                            @{
+                                name=$name; scope=$source.scope
+                                publisher=([string]$item.GetValue('Publisher')).Trim()
+                                version=([string]$item.GetValue('DisplayVersion')).Trim()
+                            }
+                        } finally { $item.Dispose() }
+                    } catch { $incomplete = $true }
+                }
+            } finally { $root.Dispose() }
+        } catch { $incomplete = $true }
+    })
+    $sorted = @($items | Sort-Object -Property { $_.name },{ $_.publisher },{ $_.version },{ $_.scope } -Unique)
+    return @{items=$sorted;incomplete=$incomplete}
+}
+function WindowsMaintenanceState {
+    $maintenance = @{updateRebootRequired=$null;defenderRealtime=$null;defenderSignatureDate=$null}
+    try {
+        $updateInfo = New-Object -ComObject Microsoft.Update.SystemInfo
+        $maintenance.updateRebootRequired = $updateInfo.RebootRequired
+    } catch {}
+    try {
+        $defender = Get-MpComputerStatus -ErrorAction Stop
+        $maintenance.defenderRealtime = $defender.RealTimeProtectionEnabled
+        $signatureDate = $defender.AntivirusSignatureLastUpdated
+        if ($signatureDate -is [DateTime] -and $signatureDate.Year -gt 1601) {
+            $maintenance.defenderSignatureDate = $signatureDate.ToString('yyyy-MM-dd HH:mm', [Globalization.CultureInfo]::InvariantCulture)
+        }
+    } catch {}
+    return $maintenance
+}
 function Snapshot {
     $settings = @{}
     foreach ($t in $Catalog) {
@@ -294,7 +344,7 @@ function Snapshot {
         $integrity = if (2 -in $dg.SecurityServicesRunning) {LocalText 'активна' 'on'} else {LocalText 'выключена' 'off'}
         $security = LocalText "VBS — $vbs. Целостность памяти — $integrity." "VBS: $vbs. Memory integrity: $integrity."
     } catch { $security=(LocalText 'Состояние Device Guard недоступно.' 'Device Guard status is unavailable.') }
-    return @{settings=$settings;services=$svcList;apps=$apps;startup=$startup;security=$security;warnings=$warnings}
+    return @{settings=$settings;services=$svcList;apps=$apps;startup=$startup;security=$security;warnings=$warnings;maintenance=(WindowsMaintenanceState)}
 }
 function TweakById($id) {
     $t = $Catalog | Where-Object id -ceq $id | Select-Object -First 1
@@ -311,6 +361,7 @@ function PresetTweak($id) {
 function InvokePulse {
     switch ($Request.action) {
         'snapshot' { return (Snapshot) }
+        'programs' { return (InstalledPrograms) }
         'tweak' { ChangeTweak (TweakById $Request.id) ([bool]$Request.enable) }
         'preset' {
             $done = @()

@@ -87,6 +87,10 @@
     "title": "Microsoft Edge startup boost",
     "desc": "Prevents Edge processes from launching in advance when you sign in."
   },
+  "edge-sleeping-tabs": {
+    "title": "Put Edge tabs to sleep after 5 minutes",
+    "desc": "Puts idle background tabs to sleep to reduce memory use. Edge may exempt tabs playing audio or video."
+  },
   "edge-background": {
     "title": "Microsoft Edge background processes",
     "desc": "Stops Edge running in the background after you close it. Background web apps may miss notifications."
@@ -106,6 +110,14 @@
   "dc-display-timeout": {
     "title": "Turn off display after 5 minutes on battery",
     "desc": "Sets the display timeout on battery power."
+  },
+  "battery-saver-30": {
+    "title": "Turn on energy saver at 30%",
+    "desc": "Turns on energy saver at 30% charge or lower while the device is running on battery."
+  },
+  "ac-hdd-idle-30": {
+    "title": "Spin down HDD after 30 minutes on AC",
+    "desc": "Lets Windows spin down an idle hard drive. Its first access after idle may take longer."
   },
   "ac-sleep-timeout": {
     "title": "Sleep after 30 minutes on AC",
@@ -139,6 +151,10 @@
     "title": "Diagnostic personalization",
     "desc": "Turns off personalized tips and suggestions based on diagnostic data."
   },
+  "windows-feedback-off": {
+    "title": "Disable Windows feedback prompts",
+    "desc": "Turns off notifications from Windows asking for feedback."
+  },
   "diagnostic-device": {
     "title": "PC name in diagnostics",
     "desc": "Prevents the device name from being included in Windows diagnostic data."
@@ -150,6 +166,14 @@
   "welcome": {
     "title": "Welcome after updates",
     "desc": "Hides the Windows introduction screen shown after updates."
+  },
+  "action-center-spotlight": {
+    "title": "Hide Windows Spotlight suggestions",
+    "desc": "Removes Windows Spotlight app and feature suggestions from Action Center."
+  },
+  "windows-tips-off": {
+    "title": "Disable Windows tips",
+    "desc": "Turns off system tips about Windows features for every user on this PC."
   },
   "settings-spotlight": {
     "title": "Tips in Settings",
@@ -231,9 +255,33 @@
     "title": "Email for apps",
     "desc": "Restricts Windows app access to email data available through Windows."
   },
+  "onedrive-sync-off": {
+    "title": "Disable OneDrive sync",
+    "desc": "Turns off OneDrive sync on this PC. Open cloud-only files through the OneDrive website."
+  },
+  "edge-shopping-off": {
+    "title": "Disable shopping in Edge",
+    "desc": "Turns off built-in coupons, price comparison, and shopping prompts in Microsoft Edge."
+  },
+  "edge-recommendations-off": {
+    "title": "Disable Edge recommendations",
+    "desc": "Turns off tips and banners that suggest browser features."
+  },
   "edge-personal": {
     "title": "Personalized Edge suggestions",
     "desc": "Disables ad, search and news personalization based on web activity."
+  },
+  "edge-new-tab-feed-off": {
+    "title": "Remove the Edge new tab feed",
+    "desc": "Hides news and other Microsoft content on the new tab page."
+  },
+  "edge-new-tab-links-off": {
+    "title": "Remove Edge new tab quick links",
+    "desc": "Hides quick links on the new tab page and Top Sites in the Edge search bar."
+  },
+  "edge-sidebar-off": {
+    "title": "Disable the Edge sidebar",
+    "desc": "Hides the app launcher on the right side of Microsoft Edge."
   },
   "file-ext": {
     "title": "File extensions",
@@ -299,6 +347,10 @@
     "title": "Taskbar on the main display only",
     "desc": "Hides the taskbar on additional monitors."
   },
+  "widgets-off": {
+    "title": "Disable Windows Widgets",
+    "desc": "Disables the Widgets board and its taskbar content for every user on this PC."
+  },
   "widgets": {
     "title": "Hide Widgets button",
     "desc": "Removes the Widgets button from the Windows 11 taskbar."
@@ -318,6 +370,14 @@
   "snap-flyout": {
     "title": "Hide Snap Layout on hover",
     "desc": "Hides the Windows 11 Snap Layout flyout over the maximize button."
+  },
+  "start-most-used": {
+    "title": "Hide most used apps",
+    "desc": "Hides the most used apps list from the Start menu."
+  },
+  "start-recommended": {
+    "title": "Hide the Recommended section",
+    "desc": "Hides the section with recommended files and apps from the Start menu."
   },
   "start-recent-apps": {
     "title": "Hide recently added apps",

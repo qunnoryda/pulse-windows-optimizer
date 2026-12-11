@@ -429,6 +429,32 @@
     ]
   },
   {
+    "id": "edge-sleeping-tabs",
+    "tab": 2,
+    "title": "Сон вкладок Edge через 5 минут",
+    "desc": "Переводит неактивные фоновые вкладки в сон, чтобы снизить расход памяти. Edge может пропустить вкладки с активным звуком или видео.",
+    "risk": 0,
+    "notes": "Требуется Edge 88 или новее. Политика не применяется к профилям Edge с личной учётной записью Microsoft.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Edge",
+        "n": "SleepingTabsEnabled",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      },
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Edge",
+        "n": "SleepingTabsTimeout",
+        "t": "DWord",
+        "v": 300,
+        "d": null
+      }
+    ]
+  },
+  {
     "id": "edge-background",
     "tab": 2,
     "title": "Фоновые процессы Microsoft Edge",
@@ -510,6 +536,44 @@
         "n": "DCSettingIndex",
         "t": "DWord",
         "v": 300,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "battery-saver-30",
+    "tab": 2,
+    "title": "Экономия заряда при 30%",
+    "desc": "На устройствах с батареей включает экономию энергии при заряде 30% и ниже во время работы от аккумулятора.",
+    "risk": 0,
+    "minBuild": 18362,
+    "editions": "Professional|Enterprise|Education|IoTEnterprise",
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Power\\PowerSettings\\E69653CA-CF7F-4F05-AA73-CB833FA90AD4",
+        "n": "DCSettingIndex",
+        "t": "DWord",
+        "v": 30,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "ac-hdd-idle-30",
+    "tab": 2,
+    "title": "Остановка HDD через 30 минут от сети",
+    "desc": "Разрешает Windows остановить простаивающий жёсткий диск. Первое обращение после простоя может занять больше времени.",
+    "risk": 1,
+    "minBuild": 19041,
+    "editions": "Professional|Enterprise|Education|IoTEnterprise",
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Power\\PowerSettings\\6738E2C4-E8A5-4A42-B16A-E040E769756E",
+        "n": "ACSettingIndex",
+        "t": "DWord",
+        "v": 1800,
         "d": null
       }
     ]
@@ -651,6 +715,25 @@
     ]
   },
   {
+    "id": "windows-feedback-off",
+    "tab": 3,
+    "title": "Отключить запросы отзывов Windows",
+    "desc": "Запрещает уведомления Windows с просьбой оставить отзыв.",
+    "risk": 0,
+    "minBuild": 14393,
+    "editions": "Professional|Enterprise|Education|IoTEnterprise",
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\DataCollection",
+        "n": "DoNotShowFeedbackNotifications",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
     "id": "diagnostic-device",
     "tab": 3,
     "title": "Имя ПК в диагностике",
@@ -698,6 +781,44 @@
         "h": "CU",
         "k": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
         "n": "DisableWindowsSpotlightWindowsWelcomeExperience",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "action-center-spotlight",
+    "tab": 3,
+    "title": "Скрыть предложения Windows Spotlight",
+    "desc": "Убирает из центра уведомлений рекомендации Windows Spotlight о приложениях и функциях.",
+    "risk": 0,
+    "minBuild": 15063,
+    "editions": "Enterprise|Education|IoTEnterprise",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+        "n": "DisableWindowsSpotlightOnActionCenter",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "windows-tips-off",
+    "tab": 3,
+    "title": "Отключить советы Windows",
+    "desc": "Запрещает системные советы о функциях Windows для всех пользователей компьютера.",
+    "risk": 0,
+    "minBuild": 14393,
+    "editions": "Enterprise|Education|IoTEnterprise",
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+        "n": "DisableSoftLanding",
         "t": "DWord",
         "v": 1,
         "d": null
@@ -1055,6 +1176,61 @@
     ]
   },
   {
+    "id": "onedrive-sync-off",
+    "tab": 3,
+    "title": "Отключить синхронизацию OneDrive",
+    "desc": "Отключает синхронизацию OneDrive на этом ПК. Файлы, доступные только в облаке, нужно будет открывать через сайт OneDrive.",
+    "risk": 1,
+    "minBuild": 15063,
+    "editions": "Professional|Enterprise|Education|IoTEnterprise",
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Windows\\OneDrive",
+        "n": "DisableFileSyncNGSC",
+        "t": "DWord",
+        "v": 1,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "edge-shopping-off",
+    "tab": 3,
+    "title": "Отключить покупки в Edge",
+    "desc": "Выключает встроенный поиск купонов, сравнение цен и подсказки для покупок в Microsoft Edge.",
+    "risk": 0,
+    "notes": "Требуется Edge 87 или новее. Твик действует на профили без входа через личную учётную запись Microsoft.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Edge",
+        "n": "EdgeShoppingAssistantEnabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "edge-recommendations-off",
+    "tab": 3,
+    "title": "Отключить рекомендации Edge",
+    "desc": "Выключает подсказки и баннеры, которые предлагают попробовать функции браузера.",
+    "risk": 0,
+    "notes": "Требуется Edge 89 или новее. Твик действует на профили без входа через личную учётную запись Microsoft.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Edge",
+        "n": "ShowRecommendationsEnabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
     "id": "edge-personal",
     "tab": 3,
     "title": "Персональные рекомендации Edge",
@@ -1065,6 +1241,60 @@
         "h": "LM",
         "k": "SOFTWARE\\Policies\\Microsoft\\Edge",
         "n": "PersonalizationReportingEnabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "edge-new-tab-feed-off",
+    "tab": 5,
+    "title": "Убрать ленту из новых вкладок Edge",
+    "desc": "Скрывает новости и другие материалы Microsoft на странице новой вкладки.",
+    "risk": 0,
+    "notes": "Требуется Edge 91 или новее.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Edge",
+        "n": "NewTabPageContentEnabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "edge-new-tab-links-off",
+    "tab": 5,
+    "title": "Убрать быстрые ссылки новых вкладок Edge",
+    "desc": "Скрывает быстрые ссылки на новой вкладке и список популярных сайтов в строке поиска Edge.",
+    "risk": 0,
+    "notes": "Поддержка зависит от типа профиля Edge.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Edge",
+        "n": "NewTabPageQuickLinksEnabled",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "edge-sidebar-off",
+    "tab": 5,
+    "title": "Отключить боковую панель Edge",
+    "desc": "Скрывает боковую панель с ярлыками приложений в Microsoft Edge.",
+    "risk": 0,
+    "notes": "Требуется Edge 99 или новее. Твик действует на профили без входа через личную учётную запись Microsoft.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Edge",
+        "n": "HubsSidebarEnabled",
         "t": "DWord",
         "v": 0,
         "d": null
@@ -1365,6 +1595,26 @@
     ]
   },
   {
+    "id": "widgets-off",
+    "tab": 5,
+    "title": "Отключить виджеты Windows",
+    "desc": "Отключает панель виджетов и её содержимое на панели задач для всех пользователей ПК.",
+    "risk": 1,
+    "minBuild": 22000,
+    "editions": "Professional|Enterprise|Education|IoTEnterprise",
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "LM",
+        "k": "Software\\Policies\\Microsoft\\Dsh",
+        "n": "AllowNewsAndInterests",
+        "t": "DWord",
+        "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
     "id": "widgets",
     "tab": 5,
     "title": "Скрыть кнопку виджетов",
@@ -1463,6 +1713,46 @@
         "n": "EnableSnapAssistFlyout",
         "t": "DWord",
         "v": 0,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "start-most-used",
+    "tab": 5,
+    "title": "Скрыть часто используемые приложения",
+    "desc": "Убирает список часто используемых приложений из меню «Пуск».",
+    "risk": 0,
+    "minBuild": 22000,
+    "editions": "Professional|Enterprise|Education|IoTEnterprise",
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "n": "ShowOrHideMostUsedApps",
+        "t": "DWord",
+        "v": 2,
+        "d": null
+      }
+    ]
+  },
+  {
+    "id": "start-recommended",
+    "tab": 5,
+    "title": "Скрыть раздел «Рекомендуем»",
+    "desc": "Убирает из меню «Пуск» раздел с рекомендованными приложениями и файлами.",
+    "risk": 0,
+    "minBuild": 22621,
+    "editions": "Professional|Enterprise|Education|IoTEnterprise",
+    "notes": "Перезапустите Проводник или войдите в Windows заново, если изменение ещё не видно.",
+    "rows": [
+      {
+        "h": "CU",
+        "k": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "n": "HideRecommendedSection",
+        "t": "DWord",
+        "v": 1,
         "d": null
       }
     ]

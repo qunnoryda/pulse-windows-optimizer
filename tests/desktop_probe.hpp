@@ -21,7 +21,9 @@ inline std::chrono::steady_clock::time_point frameBegin;
 inline std::vector<double> submission;
 inline constexpr const char* shots[]={"dashboard","cleaner","performance","privacy","services",
     "interface","catalog","catalog-experimental","catalog-compact","performance-125","dialog-125",
-    "dashboard-en","cleanup-preview-en"};
+    "dashboard-en","drive-space-en","cleanup-preview-en","programs-en",
+    "dashboard-compact","programs-compact","cleaner-compact","startup-en","cleanup-preview-compact",
+    "services-compact","services-125"};
 inline int appliedLayout=-1;
 inline bool benchmarking(){return page==2&&stableFrames>=3&&submission.size()<120;}
 inline void writeReport(Json report){
@@ -93,7 +95,7 @@ inline bool afterPresent(){
         throw std::runtime_error("Recycle Bin preview is missing its location or entries");
     auto scan=clean(ids,false);
     std::sort(submission.begin(),submission.end());
-    writeReport({{"ok",true},{"pages",7},{"screens",std::size(shots)},{"fonts_and_motion","passed"},{"scan",scan},{"first_present_ms",first},{"working_set_bytes",idleWorkingSet},{"after_capture_bytes",mem.WorkingSetSize},
+    writeReport({{"ok",true},{"pages",8},{"screens",std::size(shots)},{"fonts_and_motion","passed"},{"scan",scan},{"first_present_ms",first},{"working_set_bytes",idleWorkingSet},{"after_capture_bytes",mem.WorkingSetSize},
         {"private_bytes",mem.PrivateUsage},{"fixture","passed"},{"catalog_search","passed"},{"catalog_risk_groups","passed"},{"section_grids","passed"},
         {"localization","passed"},{"cleanup_preview","passed"},
         {"frame_submission_p95_ms",submission.at(113)},{"state",probeState()}});

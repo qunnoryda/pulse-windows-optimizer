@@ -2,6 +2,7 @@
 #include <windows.h>
 #include <nlohmann/json.hpp>
 #include <chrono>
+#include <cstdint>
 #include <future>
 #include <memory>
 #include <set>
@@ -28,13 +29,18 @@ Json clean(const std::set<std::string>& ids, bool remove);
 constexpr size_t cleanupPageSize=500;
 Json previewCleanup(const std::string& id,size_t offset);
 const std::vector<std::pair<std::string,std::string>>& categories();
+struct DriveSpace {
+    char letter;
+    uint64_t available = 0, capacity = 0;
+};
 struct Metrics {
     std::string cpu, gpu, os;
+    std::vector<DriveSpace> drives;
     double cpuLoad = -1, gpuLoad = -1, usedGB = 0, totalGB = 0;
     int memoryLoad = -1;
     bool hagsKnown=false,hagsSupported=false,hagsEnabled=false;
 };
-Metrics sample();
+Metrics sample(bool refreshDrives);
 void drawApp(HWND hwnd);
 bool workPending();
 float uiScale();
